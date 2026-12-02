@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="../../css/menu/central.css">
     <title>Menu | AACD </title>
     <link rel="icon" href="../../imagens/inicio/logos/loguinho-aacd-barra.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <script src="../../js/menu/usuario-sessao.js" defer></script>
 </head>
 
@@ -16,12 +17,25 @@
     <div class="background">
 
         <header class="cabecalho">
+
             <div class="retanguloFifa">
                 <div class="perfilInformacoes">
                     <strong><a class="nomeUsuario" data-usuario-nome aria-live="polite">Carregando usuário...</a></strong>
                 </div>
                 <div class="perfilPonta" data-usuario-iniciais aria-label="Iniciais do usuário">…</div>
             </div>
+            <div class="botaoPerfil">
+                <button class="botaoPerfil" popovertarget="popup">
+                    <i class="fa-solid fa-user"></i>
+                </button>
+                <div id="popup" popover>
+                    <p id="textoLogout">Sair da conta?</p>
+                    <button class="botaoLogout">Sair</button>
+                </div>
+
+            </div>
+
+
 
             <div class="acoesPerfil">
                 <img class="logoInstituicao" src="../../imagens/menu/logos/logo-aacd-branco.png" alt="Logo da AACD">
@@ -43,7 +57,7 @@
             <div class="bloco blocoPrincipal">
                 <div class="tituloBloco">
                     <h2>Demandas recentes</h2>
-                    <a href="#">Ver todas</a>
+                    <a href="demandas-lista.html">Ver todas</a>
                 </div>
 
                 <ul class="listaDemandas">
@@ -119,7 +133,7 @@
                 <span>Dê acesso administrativo a alguém</span>
             </a>
 
-            <a class="bloco atalho blocoInferiorCima" href="#">
+            <a class="bloco atalho blocoInferiorCima" href="producao-solicitar.html">
                 <span class="iconeAtalho" aria-hidden="true">&#9776;</span>
                 <strong>Nova demanda</strong>
                 <span>Registre uma peça para fabricação</span>
