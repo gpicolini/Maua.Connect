@@ -4,7 +4,7 @@ box-sizing: border-box;
 
 body {
 margin: 0;
-font-family: "Sora", sans-serif;
+font-family: 'Sora', sans-serif;
 }
 
 .background {
@@ -14,13 +14,19 @@ display: flex;
 justify-content: center;
 padding: 20px 40px;
 align-items: center;
-background: linear-gradient(135deg, #140c02 26%,  #d9253f 35%, #f2b84b 70%, #ff8a80 100%);
+background: linear-gradient(
+135deg,
+#140c02 26%,
+#d9253f 35%,
+#f2b84b 70%,
+#ff8a80 100%
+);
 }
 
 .border {
 width: 1000px;
 min-height: 530px;
-background-color: #212D2D;
+background-color: #212d2d;
 border-radius: 48px;
 
 padding: 30px;
@@ -31,7 +37,8 @@ flex-direction: column;
 gap: 8px;
 }
 
-.border h1, .border p {
+.border h1,
+.border p {
 margin: 0;
 color: white;
 }
@@ -63,11 +70,7 @@ height: 100px;
 max-width: 42%;
 }
 
-.iconeSetaVoltar {
-position: absolute;
-height: 70px;
-transform: translateX(-340px) translateY(-130px);
-}
+.logos .iconeSetaVoltar { position: static; display: block; width: 36px; height: 36px; max-width: none; transform: none; }
 
 .iconeSetaVoltar:hover {
 cursor: pointer;
@@ -111,10 +114,10 @@ filter: brightness(0) invert(1);
 width: 100%;
 padding: 14px 16px 14px 50px;
 color: white;
-background-color: #212D2D;
+background-color: #212d2d;
 border: 1px solid white;
 border-radius: 10px;
-font-family: "Sora", sans-serif;
+font-family: 'Sora', sans-serif;
 font-size: 16px;
 }
 
@@ -140,7 +143,7 @@ color: black;
 background-color: white;
 border: 1px solid white;
 border-radius: 10px;
-font-family: "Sora", sans-serif;
+font-family: 'Sora', sans-serif;
 font-size: 16px;
 cursor: pointer;
 }
@@ -173,4 +176,69 @@ border-radius: 32px;
 .logos img {
 height: 70px;
 }
+}
+
+.mensagemRecuperacao {
+max-width: 420px;
+margin-top: 12px !important;
+overflow-wrap: anywhere;
+}
+
+.mensagemRecuperacao[data-estado='erro'] {
+color: #ffb5b5;
+}
+
+.mensagemRecuperacao[data-estado='sucesso'] {
+color: #b8efac;
+}
+
+.botaoEnviar:disabled {
+opacity: 0.65;
+cursor: wait;
+}
+
+.campoRecuperacao[type='password'],
+.campoRecuperacao[name='senha'],
+.campoRecuperacao[name='confirmarSenha'] {
+padding-right: 52px;
+}
+
+.botaoOlho {
+position: absolute;
+right: 14px;
+top: 50%;
+transform: translateY(-50%);
+background: transparent;
+border: 0;
+padding: 4px;
+cursor: pointer;
+}
+
+.botaoOlho img {
+display: block;
+width: 24px;
+height: 24px;
+filter: brightness(0) invert(1);
+}
+
+@media (max-width: 700px) {
+.logos .iconeSetaVoltar { position: static; display: block; width: 36px; height: 36px; max-width: none; transform: none; }
+}
+
+/* A seta acompanha o cartão, sem deslocamentos relativos à tela. */
+.border { position: relative; max-width: 100%; }
+.voltarRecuperacao {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+}
+.voltarRecuperacao:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+@media (max-width: 700px) {
+    .border { padding-top: 76px; }
+    .voltarRecuperacao { top: 16px; left: 16px; }
 }
