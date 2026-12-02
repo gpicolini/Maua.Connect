@@ -1,4 +1,4 @@
-const URL_API = 'http://localhost:8082/api/entrada/cadastro';
+const URL_API = `http://${window.location.hostname}:8082/api/entrada/cadastro-admin`;
 
 const formulario = document.getElementById('formCadastroAdmin');
 const mensagem = document.getElementById('mensagemCadastroAdmin');
