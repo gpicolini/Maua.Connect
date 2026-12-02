@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redefinir senha | AACD</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="../../css/inicio/esqueciSenha.css">
+    <link rel="icon" href="../../imagens/inicio/logos/loguinho-aacd-barra.png">
+<script src="../../js/inicio/recuperacao-senha.js" defer></script>
+<meta name="referrer" content="no-referrer">
+<script src="../../js/inicio/senha-visivel.js" defer></script>
+</head>
+
+<body>
+    <div class="background">
+        <form class="border" id="formRedefinirSenha" aria-labelledby="tituloRedefinirSenha">
+            <div class="logos">
+                <a class="voltarRecuperacao" href="inicial.html" aria-label="Voltar à página inicial">
+            <img src="../../imagens/inicio/icones/icone-seta-voltar.svg" alt="Seta para voltar" class="iconeSetaVoltar">
+                </a>
+                <img class="logoAacd" src="../../imagens/inicio/logos/logo-aacd.webp" alt="Logo da AACD">
+                <span class="divisor" aria-hidden="true"></span>
+                <img src="../../imagens/inicio/logos/logo-maua.svg" alt="Logo do Instituto Mauá de Tecnologia">
+            </div>
+
+            <h1 id="tituloRedefinirSenha">Nova senha</h1>
+            <p>Escolha uma nova senha com pelo menos 8 caracteres.</p>
+
+            <div class="campoComIcone">
+                <img class="iconeCampo" src="../../imagens/inicio/icones/icone-cadeado.svg" alt="">
+                <input class="campoRecuperacao" type="password" name="senha" placeholder="Nova senha" aria-label="Nova senha" autocomplete="new-password" minlength="8" maxlength="70" required>
+                <button class="botaoOlho" type="button" aria-label="Mostrar senha"><img src="../../imagens/inicio/icones/icone-olho-fechado.svg" alt=""></button>
+            </div>
+            <div class="campoComIcone">
+                <img class="iconeCampo" src="../../imagens/inicio/icones/icone-cadeado.svg" alt="">
+                <input class="campoRecuperacao" type="password" name="confirmarSenha" placeholder="Confirmar nova senha" aria-label="Confirmar nova senha" autocomplete="new-password" minlength="8" maxlength="70" required>
+                <button class="botaoOlho" type="button" aria-label="Mostrar confirmação de senha"><img src="../../imagens/inicio/icones/icone-olho-fechado.svg" alt=""></button>
+            </div>
+            <div class="botoes">
+                <button class="botaoEnviar" type="submit">Salvar nova senha</button>
+                <a class="linkLogin" href="login.html">Voltar ao login</a>
+            </div>
+            <p id="mensagemRecuperacao" class="mensagemRecuperacao" role="status" aria-live="polite"></p>
+        </form>
+    </div>
+</body>
+
+</html>
