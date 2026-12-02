@@ -9,13 +9,14 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap">
     <link rel="stylesheet" href="../../css/inicio/esqueciSenha.css">
     <link rel="icon" href="../../imagens/inicio/logos/loguinho-aacd-barra.png">
+<script src="../../js/inicio/recuperacao-senha.js" defer></script>
 </head>
 
 <body>
     <div class="background">
-        <div class="border" aria-labelledby="tituloRecuperarSenha">
+        <form class="border" id="formRecuperarSenha" aria-labelledby="tituloRecuperarSenha">
             <div class="logos">
-                <a href="inicial.html">
+                <a class="voltarRecuperacao" href="inicial.html" aria-label="Voltar à página inicial">
             <img src="../../imagens/inicio/icones/icone-seta-voltar.svg" alt="Seta para voltar" class="iconeSetaVoltar">
                 </a>
                 <img class="logoAacd" src="../../imagens/inicio/logos/logo-aacd.webp" alt="Logo da AACD">
@@ -28,14 +29,15 @@
 
             <div class="campoComIcone">
                 <img class="iconeCampo" src="../../imagens/inicio/icones/icone-email.svg" alt="">
-                <input class="campoRecuperacao" type="email" name="email" placeholder="E-mail" autocomplete="email">
+                <input class="campoRecuperacao" type="email" name="email" placeholder="E-mail" autocomplete="email" required maxlength="320">
             </div>
 
             <div class="botoes">
-                <button class="botaoEnviar" type="button">Enviar link de recuperação</button>
+                <button class="botaoEnviar" type="submit">Enviar link de recuperação</button>
                 <a class="linkLogin" href="login.html">Voltar ao login</a>
             </div>
-        </div>
+            <p id="mensagemRecuperacao" class="mensagemRecuperacao" role="status" aria-live="polite"></p>
+        </form>
     </div>
 </body>
 
