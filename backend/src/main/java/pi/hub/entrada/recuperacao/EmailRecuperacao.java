@@ -22,7 +22,7 @@ public class EmailRecuperacao
     }
 
     public void conferirConfiguracao() {
-        if (remetente.getIfAvailable() == null || endereco.isBlank()) 
+        if (remetente.getIfAvailable() == null || endereco.isBlank())
         {
             throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
                 "O envio de e-mail ainda não foi configurado. Entre em contato com a equipe.");
