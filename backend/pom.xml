@@ -94,4 +94,26 @@
 		</plugins>
 	</build>
 
+	<profiles>
+		<profile>
+			<id>windows-sql-auth</id>
+			<activation>
+				<os><family>Windows</family></os>
+			</activation>
+			<properties>
+				<sqlserver.auth.directory>${user.home}/Downloads</sqlserver.auth.directory>
+			</properties>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>org.springframework.boot</groupId>
+						<artifactId>spring-boot-maven-plugin</artifactId>
+						<configuration>
+							<jvmArguments>--enable-native-access=ALL-UNNAMED "-Djava.library.path=${sqlserver.auth.directory}"</jvmArguments>
+						</configuration>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+	</profiles>
 </project>

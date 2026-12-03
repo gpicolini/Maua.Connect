@@ -70,8 +70,18 @@ public class ImpressoraControlador {
             atual.setTecnologia(dados.getTecnologia());
             atual.setNumeroSerie(dados.getNumeroSerie());
             atual.setVolume(dados.getVolume());
-            atual.setDiametroBico(dados.getDiametroBico());
-            atual.setResolucaoCamada(dados.getResolucaoCamada());
+            if (dados.getDiametroBico() != null) {
+                atual.setDiametroBico(dados.getDiametroBico());
+            }
+            if (dados.getResolucaoCamada() != null) {
+                atual.setResolucaoCamada(dados.getResolucaoCamada());
+            }
+            atual.setDiametroBicoVertical(dados.getDiametroBicoVertical());
+            atual.setDiametroBicoHorizontal(dados.getDiametroBicoHorizontal());
+            atual.setResolucaoCamadaVertical(dados.getResolucaoCamadaVertical());
+            atual.setResolucaoCamadaHorizontal(dados.getResolucaoCamadaHorizontal());
+            atual.setLaboratorio(dados.getLaboratorio());
+            atual.setBairro(dados.getBairro());
             atual.setMateriais(dados.getMateriais());
             atual.setInstituicao(dados.getInstituicao());
             atual.setCidade(dados.getCidade());
