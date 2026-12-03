@@ -1,4 +1,4 @@
-const URL_API = 'http://localhost:8082/subindoTeste/maquinas';
+const URL_API = `http://${window.location.hostname}:8082/subindoTeste/maquinas`;
 
 const formulario = document.getElementById('formRegistroMaquina');
 const mensagem = document.getElementById('mensagemRegistroMaquina');
@@ -7,7 +7,8 @@ const grupoMateriais = formulario.querySelector('.opcoesMateriais');
 
 function mostrarMensagem(texto, tipo) {
     mensagem.textContent = texto;
-    mensagem.className = 'mensagem' + tipo;
+    mensagem.className = 'mensagem' + (tipo ? ' ' + tipo : '');
+    if (texto) mensagem.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 
 function numero(valor) {
@@ -29,11 +30,15 @@ function lerDados() {
             y: numero(campos.volumeY.value),
             z: numero(campos.volumeZ.value),
         },
-        diametroBico: numero(campos.diametroBico.value),
-        resolucaoCamada: numero(campos.resolucaoCamada.value),
+        diametroBicoVertical: numero(campos.diametroBicoVertical.value),
+        diametroBicoHorizontal: numero(campos.diametroBicoHorizontal.value),
+        resolucaoCamadaVertical: numero(campos.resolucaoCamadaVertical.value),
+        resolucaoCamadaHorizontal: numero(campos.resolucaoCamadaHorizontal.value),
         materiais,
         instituicao: campos.instituicao.value.trim(),
+        laboratorio: campos.laboratorio.value.trim(),
         cidade: campos.cidade.value.trim(),
+        bairro: campos.bairro.value.trim(),
         uf: campos.uf.value,
         horasSemana: numero(campos.horasSemana.value),
         status: campos.status.value,
@@ -48,7 +53,11 @@ function validar(dados) {
     formulario.querySelectorAll('.campoLogin').forEach((campo) => {
         const ok = campo.checkValidity();
         campo.classList.toggle('invalido', !ok);
-        if (!ok && !primeiroErro) primeiroErro = 'Confira os campos destacados.';
+        if (!ok && !primeiroErro) {
+            const rotulo = campo.getAttribute('aria-label') || campo.closest('.campo')?.querySelector('span')?.textContent || campo.name;
+            primeiroErro = `${rotulo}: ${campo.validationMessage}`;
+            campo.focus();
+        }
     });
 
     const temMaterial = dados.materiais.length > 0;
@@ -76,7 +85,14 @@ formulario.addEventListener('reset', () => {
 formulario.addEventListener('submit', async (evento) => {
     evento.preventDefault();
 
-    const dados = lerDados();
+    let dados;
+    try {
+        dados = lerDados();
+    } catch (falha) {
+        console.error('Falha ao ler os campos do cadastro de maquina.', falha);
+        mostrarMensagem('Nao foi possivel ler os campos. Recarregue a pagina com Ctrl+F5.', 'erro');
+        return;
+    }
     const erro = validar(dados);
 
     if (erro) {
@@ -93,6 +109,7 @@ formulario.addEventListener('submit', async (evento) => {
             headers: { 'Content-Type': 'application/json' },
             credentials: 'include',
             body: JSON.stringify(dados),
+            signal: AbortSignal.timeout(35000),
         });
 
         if (!resposta.ok) {
@@ -104,7 +121,11 @@ formulario.addEventListener('submit', async (evento) => {
         formulario.reset();
         mostrarMensagem('Máquina registrada com sucesso!', 'sucesso');
     } catch (falha) {
-        mostrarMensagem('Não foi possível conectar ao servidor. O backend está rodando?', 'erro');
+        console.error('Falha ao enviar cadastro de maquina.', falha);
+        const texto = falha.name === 'TimeoutError'
+            ? 'O servidor demorou para responder. Confira a lista antes de tentar cadastrar novamente.'
+            : 'Nao foi possivel conectar ao servidor. Confira se o backend esta rodando na porta 8082.';
+        mostrarMensagem(texto, 'erro');
     } finally {
         botaoEnviar.disabled = false;
     }

@@ -18,8 +18,15 @@ public class Impressora {
     private String tecnologia;
     private String numeroSerie;
     private Volume volume;
+    // Campos legados mantidos para leitura dos documentos antigos.
     private Double diametroBico;
     private Double resolucaoCamada;
+    private Double diametroBicoVertical;
+    private Double diametroBicoHorizontal;
+    private Double resolucaoCamadaVertical;
+    private Double resolucaoCamadaHorizontal;
+    private String laboratorio;
+    private String bairro;
     private List<String> materiais = new ArrayList<>();
     private String instituicao;
     private String cidade;
@@ -110,6 +117,30 @@ public Instant getAtualizadoEm() { return atualizadoEm; }
     
 public void setAtualizadoEm(Instant atualizadoEm) { this.atualizadoEm = atualizadoEm; }
 
+
+public Double getDiametroBicoVertical() { return diametroBicoVertical; }
+
+public void setDiametroBicoVertical(Double diametroBicoVertical) { this.diametroBicoVertical = diametroBicoVertical; }
+
+public Double getDiametroBicoHorizontal() { return diametroBicoHorizontal; }
+
+public void setDiametroBicoHorizontal(Double diametroBicoHorizontal) { this.diametroBicoHorizontal = diametroBicoHorizontal; }
+
+public Double getResolucaoCamadaVertical() { return resolucaoCamadaVertical; }
+
+public void setResolucaoCamadaVertical(Double resolucaoCamadaVertical) { this.resolucaoCamadaVertical = resolucaoCamadaVertical; }
+
+public Double getResolucaoCamadaHorizontal() { return resolucaoCamadaHorizontal; }
+
+public void setResolucaoCamadaHorizontal(Double resolucaoCamadaHorizontal) { this.resolucaoCamadaHorizontal = resolucaoCamadaHorizontal; }
+
+public String getLaboratorio() { return laboratorio; }
+
+public void setLaboratorio(String laboratorio) { this.laboratorio = laboratorio; }
+
+public String getBairro() { return bairro; }
+
+public void setBairro(String bairro) { this.bairro = bairro; }
 
 public static class Volume {
     private Double x;
